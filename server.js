@@ -1,3 +1,7 @@
+/**
+ * DOCUMENTATION: https://documenter.getpostman.com/view/49927572/2sB3Wtqy9u
+ */
+
 // Import packages, initialize an express app, and define the port you will use
 
 //Via https://app.rize.education/courses/4751/resource/b093c68c-a3fe-48f8-81f4-d1a710458eb0?weekId=10837
@@ -39,7 +43,7 @@ const requestValidator = (req,res,next) => {
   let errors = validationResult(req)
   let errorString = []
   if(!errors.isEmpty()) {
-    let errMessages = errors.array().map(error => {
+    errors.array().map(error => {
       errorString.push(error.msg)
     })
     return res.status(400).json({
